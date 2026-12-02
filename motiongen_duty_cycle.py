@@ -2,13 +2,13 @@
 import argparse, re, csv
 from pathlib import Path
 import numpy as np
-import fitz
+import pymupdf
 from scipy.optimize import least_squares
 import matplotlib.pyplot as plt
 
 NUM=r'[-+]?(?:\d+(?:\.\d*)?|\.\d+)'
 def read_pdf(path):
-    with fitz.open(path) as doc:
+    with pymupdf.open(path) as doc:
         text='\n'.join(p.get_text(sort=True) for p in doc)
     # PyMuPDF may put individual table cells on separate lines; whitespace is flexible.
     jsec=text.split('Joint Information:')[1].split('Link Information:')[0]
